@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ui:composition template="/Templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core">
+
+    <ui:define name="titulo">Saldo - Cajero BAC</ui:define>
+    <ui:define name="encabezado">Consultar Saldo</ui:define>
+
+    <ui:define name="contenido">
+        <h:form id="formSaldo" styleClass="formulario">
+            <div class="form-grupo">
+                <h:outputLabel for="cuenta" value="Número de Cuenta:" />
+                <h:inputText id="cuenta" value="#{cajeroBean.numeroCuenta}"
+                             required="true" styleClass="campo-entrada" />
+                <h:message for="cuenta" styleClass="mensaje-error" />
+            </div>
+
+            <div class="form-grupo">
+                <h:outputLabel for="pin" value="PIN (4 dígitos):" />
+                <h:inputSecret id="pin" value="#{cajeroBean.pin}"
+                               required="true" styleClass="campo-entrada" />
+                <h:message for="pin" styleClass="mensaje-error" />
+            </div>
+            <h:commandButton action="#{cajeroBean.consultarSaldo()}"
+                             value="Consultar Saldo"
+                             styleClass="btn-principal" />
+            <h:commandButton action="#{cajeroBean.finalizarOperacion()}"
+                             value="Finalizar Operación"
+                             styleClass="btn-volver"
+                             immediate="true" />
+        </h:form>
+
+        <h:panelGroup rendered="#{not empty cajeroBean.clienteAutenticado}">
+            <hr/>
+            <div class="detalle-cuenta">
+                <h3 class="detalle-titulo">Detalle de su Cuenta</h3>
+                <p class="detalle-texto">
+                    <strong>Número de Cuenta:</strong> #{cajeroBean.clienteAutenticado.numeroCuenta}
+                </p>
+                <p class="detalle-saldo">
+                    <strong>Saldo Disponible: L. </strong>
+                    <h:outputText value="#{cajeroBean.clienteAutenticado.saldo}">
+                        <f:convertNumber pattern="#,##0.00" />
+                    </h:outputText>
+                </p>
+            </div>
+        </h:panelGroup>
+
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8" />
+    <title><ui:insert name="titulo">Cajero BAC</ui:insert></title>
+    <h:outputStylesheet name="css/estilos.css" />
+    <link rel="icon" type="image/png" href="#{resource['images:BAC.png']}" />
+</h:head>
+<h:body>
+    <div class="header">
+        <div class="header-contenido">
+            <div class="header-logo">
+                <h:graphicImage name="images/BAC.png" alt="Logo BAC Credomatic" class="logo-bac" />
+            </div>
+            <div class="header-texto">
+                <h1>BAC Credomatic</h1>
+                <p>Red ATM - Sistema de Banca Digital</p>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h2><ui:insert name="encabezado">Bienvenido</ui:insert></h2>
+        <h:messages globalOnly="true" infoClass="msg-info" errorClass="msg-error" layout="table" />
+        <ui:insert name="contenido">
+        </ui:insert>
+        <hr />
+
+    </div>
+    <div class="footer">
+        <p>© 2026 BAC Credomatic</p>
+    </div>
+</h:body>
+</html>

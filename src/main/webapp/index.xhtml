@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ui:composition template="/Templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="titulo">Menú Principal - Cajero BAC</ui:define>
+    <ui:define name="encabezado">Seleccione una operación</ui:define>
+
+    <ui:define name="contenido">
+        <div class="menu-principal">
+            <p style="margin-bottom: 25px; color: #555; font-size: 1.1em;">
+                Bienvenido a la red ATM de BAC Credomatic. ¿Qué desea hacer hoy?
+            </p>
+
+            <h:form id="formMenu">
+                <div class="botones-menu">
+                    <h:commandButton action="retiro?faces-redirect=true"
+                                     value="Retirar Efectivo"
+                                     styleClass="btn-principal" />
+
+                    <h:commandButton action="deposito?faces-redirect=true"
+                                     value="Depositar Efectivo"
+                                     styleClass="btn-principal" />
+
+                    <h:commandButton action="saldo?faces-redirect=true"
+                                     value="Consultar Saldo"
+                                     styleClass="btn-principal" />
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

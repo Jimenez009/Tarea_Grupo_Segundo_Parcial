@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ui:composition template="/Templates/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="titulo">Deposito - Cajero BAC</ui:define>
+    <ui:define name="encabezado">Deposito de Efectivo</ui:define>
+    <ui:define name="contenido">
+        <h:form id="formDeposito" styleClass="formulario">
+            <div class="form-grupo">
+                <h:outputLabel for="cuenta" value="Número de Cuenta:" />
+                <h:inputText id="cuenta" value="#{cajeroBean.numeroCuenta}" 
+                           required="true" requiredMessage="Ingrese el número de cuenta"
+                           styleClass="campo-entrada" />
+                <h:message for="cuenta" styleClass="mensaje-error" />
+            </div>
+
+            <div class="form-grupo">
+                <h:outputLabel for="pin" value="PIN (4 dígitos):" />
+                <h:inputSecret id="pin" value="#{cajeroBean.pin}" 
+                            required="true" requiredMessage="Ingrese el PIN"
+                            styleClass="campo-entrada" />
+                <h:message for="pin" styleClass="mensaje-error" />
+            </div>
+            <div class="form-grupo">
+                <h:outputLabel for="monto" value="Monto a Depositar (L.):" />
+                <h:inputText id="monto" value="#{cajeroBean.monto}" 
+                           required="true" requiredMessage="Ingrese un monto"
+                           styleClass="campo-entrada" />
+                <h:message for="monto" styleClass="mensaje-error" />
+            </div>
+            <h:commandButton action="#{cajeroBean.procesarDeposito()}" 
+                           value="Realizar Deposito" 
+                           styleClass="btn-principal" />
+
+            <h:commandButton action="#{cajeroBean.finalizarOperacion()}"
+                             value="Finalizar Operación"
+                             styleClass="btn-volver"
+                             immediate="true" />
+
+        </h:form>
+    </ui:define>
+</ui:composition>
